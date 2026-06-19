@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const GrafficoProjects = () => {
   const sectionRef = useRef();
   const scrollContainerRef = useRef();
+  const projectRefs = useRef([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -16,22 +17,91 @@ const GrafficoProjects = () => {
     
     const scrollWidth = scrollContainer.scrollWidth - window.innerWidth;
 
+    // Main horizontal scroll with delayed start (devices fully visible)
     const horizontalScroll = gsap.to(scrollContainer, {
       x: -scrollWidth,
       ease: 'none',
       scrollTrigger: {
         trigger: section,
-        start: 'top top',
-        end: () => `+=${scrollWidth + window.innerHeight}`,
-        scrub: 1,
+        start: 'top -10%', // Start after section is 10% above viewport
+        end: () => `+=${scrollWidth + window.innerHeight * 1.5}`,
+        scrub: 1.5,
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     });
 
+    // Curved path animation for each project
+    projectRefs.current.forEach((project, index) => {
+      if (!project) return;
+      
+      const devices = project.querySelector('.devices-wrapper');
+      const info = project.querySelector('.project-info-horizontal');
+      
+      // Create wave/curve motion path
+      gsap.fromTo(
+        devices,
+        {
+          y: 100,
+          rotation: -5,
+          scale: 0.9,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: project,
+            containerAnimation: horizontalScroll,
+            start: 'left 80%',
+            end: 'left 20%',
+            scrub: 1,
+          },
+        }
+      );
+
+      // Add floating animation during scroll
+      gsap.to(devices, {
+        y: -30,
+        ease: 'sine.inOut',
+        scrollTrigger: {
+          trigger: project,
+          containerAnimation: horizontalScroll,
+          start: 'left 60%',
+          end: 'right 40%',
+          scrub: 2,
+        },
+      });
+
+      // Info animation
+      gsap.fromTo(
+        info,
+        {
+          y: 80,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: project,
+            containerAnimation: horizontalScroll,
+            start: 'left 70%',
+            end: 'left 30%',
+            scrub: 1,
+          },
+        }
+      );
+    });
+
     return () => {
       horizontalScroll.scrollTrigger?.kill();
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);
 
@@ -44,10 +114,13 @@ const GrafficoProjects = () => {
         </div>
 
         <div className="projects-horizontal-container" ref={scrollContainerRef}>
-          {projects.map((project) => (
-            <div key={project.id} className="project-showcase">
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className="project-showcase"
+              ref={(el) => (projectRefs.current[index] = el)}
+            >
               <div className="devices-wrapper">
-                {/* Laptop Mockup */}
                 <div className="laptop-mockup">
                   <div className="laptop-screen">
                     <div className="laptop-camera"></div>
@@ -63,7 +136,6 @@ const GrafficoProjects = () => {
                   </div>
                 </div>
                 
-                {/* Mobile Mockup */}
                 <div className="mobile-mockup">
                   <div className="mobile-frame">
                     <div className="mobile-notch"></div>

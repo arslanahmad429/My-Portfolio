@@ -46,7 +46,15 @@
 }
 
 .hero-content {
-  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+}
+
+.hero-text {
+  max-width: 700px;
+  flex: 1;
 }
 
 .hero-title {
@@ -81,7 +89,7 @@
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
   margin: 0 0 48px;
-  max-width: 700px;
+  max-width: 600px;
 }
 
 .hero-cta {
@@ -116,6 +124,93 @@
   color: var(--color-secondary);
 }
 
+/* AI Avatar Section */
+.hero-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(192, 57, 43, 0.3);
+  box-shadow: 
+    0 0 0 8px rgba(192, 57, 43, 0.1),
+    0 20px 60px rgba(192, 57, 43, 0.3);
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.3) 0%,
+    rgba(192, 57, 43, 0.2) 50%,
+    transparent 70%
+  );
+  animation: avatarGlow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes avatarGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+.avatar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  height: 380px;
+  border: 2px solid rgba(192, 57, 43, 0.2);
+  border-radius: 50%;
+  animation: rotateRing 20s linear infinite;
+}
+
+.avatar-ring::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(192, 57, 43, 0.8);
+}
+
+@keyframes rotateRing {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
 .hero-scroll-indicator {
   position: absolute;
   bottom: 48px;
@@ -148,6 +243,32 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 48px;
+  }
+  
+  .hero-text {
+    max-width: 100%;
+  }
+  
+  .hero-tagline {
+    max-width: 100%;
+  }
+  
+  .avatar-wrapper {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .avatar-ring {
+    width: 310px;
+    height: 310px;
+  }
+}
+
 @media (max-width: 768px) {
   .graffico-hero {
     padding: 100px 24px 60px;
@@ -155,7 +276,17 @@
   
   .hero-cta {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+  }
+  
+  .avatar-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .avatar-ring {
+    width: 250px;
+    height: 250px;
   }
   
   .hero-scroll-indicator {
