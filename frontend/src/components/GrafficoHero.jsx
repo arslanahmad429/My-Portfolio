@@ -40,6 +40,8 @@ const GrafficoHero = () => {
 
   return (
     <section id="hero" className="graffico-hero">
+      <div className="hero-glow"></div>
+      
       <div className="graffico-hero-container">
         <div className="hero-content">
           <h1 ref={titleRef} className="hero-title">
@@ -58,12 +60,12 @@ const GrafficoHero = () => {
           
           <div ref={ctaRef} className="hero-cta">
             <a href="#projects">
-              <button className="btn-graffico-primary">
+              <button className="btn-graffico-primary btn-hero">
                 View My Work
               </button>
             </a>
             <a href="#about">
-              <button className="btn-graffico-ghost">
+              <button className="btn-graffico-ghost btn-hero-ghost">
                 Learn More →
               </button>
             </a>

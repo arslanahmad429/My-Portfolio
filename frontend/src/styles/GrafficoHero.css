@@ -6,12 +6,43 @@
   background: var(--color-bg);
   position: relative;
   padding: 120px 48px 80px;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(192, 57, 43, 0.15) 0%,
+    rgba(212, 175, 55, 0.08) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
 }
 
 .graffico-hero-container {
   max-width: 1440px;
   margin: 0 auto;
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
@@ -24,13 +55,15 @@
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: 1.2px;
-  color: var(--color-text);
+  color: #ffffff;
   margin: 0 0 32px;
+  text-shadow: 0 2px 20px rgba(192, 57, 43, 0.3);
 }
 
 .title-accent {
   color: var(--color-primary);
   display: block;
+  filter: brightness(1.2);
 }
 
 .hero-subtitle {
@@ -40,12 +73,13 @@
   color: var(--color-secondary);
   margin: 0 0 24px;
   letter-spacing: 1.2px;
+  filter: brightness(1.3);
 }
 
 .hero-tagline {
   font-size: clamp(16px, 2vw, 20px);
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.85);
   margin: 0 0 48px;
   max-width: 700px;
 }
@@ -61,6 +95,27 @@
   text-decoration: none;
 }
 
+.btn-hero {
+  font-size: 16px;
+  padding: 14px 32px;
+  box-shadow: 0 4px 20px rgba(192, 57, 43, 0.4);
+}
+
+.btn-hero:hover {
+  box-shadow: 0 6px 30px rgba(192, 57, 43, 0.6);
+  transform: translateY(-3px);
+}
+
+.btn-hero-ghost {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-hero-ghost:hover {
+  color: var(--color-secondary);
+}
+
 .hero-scroll-indicator {
   position: absolute;
   bottom: 48px;
@@ -68,16 +123,17 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
+  z-index: 2;
 }
 
 .scroll-line {
   width: 40px;
   height: 1px;
-  background: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.4);
   animation: scrollLineMove 2s ease-in-out infinite;
 }
 

@@ -14,10 +14,8 @@ const GrafficoProjects = () => {
     const section = sectionRef.current;
     const scrollContainer = scrollContainerRef.current;
     
-    // Calculate total scroll width
     const scrollWidth = scrollContainer.scrollWidth - window.innerWidth;
 
-    // Create horizontal scroll effect triggered by vertical scroll
     const horizontalScroll = gsap.to(scrollContainer, {
       x: -scrollWidth,
       ease: 'none',
@@ -46,34 +44,40 @@ const GrafficoProjects = () => {
         </div>
 
         <div className="projects-horizontal-container" ref={scrollContainerRef}>
-          {projects.map((project, index) => (
-            <div key={project.id} className="project-device-wrapper">
-              {/* Alternate between laptop and mobile mockups */}
-              {index % 2 === 0 ? (
+          {projects.map((project) => (
+            <div key={project.id} className="project-showcase">
+              <div className="devices-wrapper">
+                {/* Laptop Mockup */}
                 <div className="laptop-mockup">
                   <div className="laptop-screen">
+                    <div className="laptop-camera"></div>
                     <img
                       src={project.image}
                       alt={project.title}
                       className="project-screenshot"
                     />
                   </div>
-                  <div className="laptop-base"></div>
-                  <div className="laptop-notch"></div>
+                  <div className="laptop-bottom">
+                    <div className="laptop-keyboard"></div>
+                    <div className="laptop-trackpad"></div>
+                  </div>
                 </div>
-              ) : (
+                
+                {/* Mobile Mockup */}
                 <div className="mobile-mockup">
-                  <div className="mobile-screen">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="project-screenshot"
-                    />
+                  <div className="mobile-frame">
+                    <div className="mobile-notch"></div>
+                    <div className="mobile-screen">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="project-screenshot"
+                      />
+                    </div>
+                    <div className="mobile-home-indicator"></div>
                   </div>
-                  <div className="mobile-notch"></div>
-                  <div className="mobile-button"></div>
                 </div>
-              )}
+              </div>
               
               <div className="project-info-horizontal">
                 <h3 className="project-title-horizontal">{project.title}</h3>
@@ -94,7 +98,6 @@ const GrafficoProjects = () => {
             </div>
           ))}
           
-          {/* End marker */}
           <div className="scroll-end-marker">
             <p>End of Projects</p>
             <span>Scroll down to continue ↓</span>
