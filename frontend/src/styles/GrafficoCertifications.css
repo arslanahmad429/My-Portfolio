@@ -1,0 +1,79 @@
+.graffico-certifications {
+  min-height: 100vh;
+  padding: 128px 48px;
+  background: var(--color-bg);
+}
+
+.graffico-certifications-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.cert-card {
+  background: var(--color-bg-secondary);
+  padding: 48px 32px;
+  border-radius: var(--radius-lg);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--color-primary);
+  transition: height 0.3s ease;
+}
+
+.cert-card:hover::before {
+  height: 100%;
+}
+
+.cert-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-primary);
+}
+
+.cert-year {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.cert-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a0a0a;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.cert-issuer {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .graffico-certifications {
+    padding: 80px 24px;
+  }
+  
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}

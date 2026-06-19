@@ -1,0 +1,257 @@
+.graffico-projects-horizontal {
+  position: relative;
+  height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.projects-sticky-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.section-header-fixed {
+  position: absolute;
+  top: 64px;
+  left: 48px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.projects-horizontal-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 120px;
+  padding: 0 48px 0 400px;
+  height: 100vh;
+  will-change: transform;
+}
+
+.project-device-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  align-items: center;
+  width: 800px;
+}
+
+/* Laptop Mockup */
+.laptop-mockup {
+  position: relative;
+  width: 700px;
+  perspective: 1000px;
+}
+
+.laptop-screen {
+  width: 100%;
+  height: 420px;
+  background: #0a0a0a;
+  border-radius: 12px 12px 0 0;
+  border: 8px solid #1a1a1a;
+  overflow: hidden;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.laptop-base {
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.laptop-notch {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 8px;
+  background: #1a1a1a;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Mobile Mockup */
+.mobile-mockup {
+  position: relative;
+  width: 300px;
+  height: 600px;
+  background: #1a1a1a;
+  border-radius: 32px;
+  padding: 12px;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-screen {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.mobile-notch {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background: #0a0a0a;
+  border-radius: 0 0 12px 12px;
+  z-index: 2;
+}
+
+.mobile-button {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-info-horizontal {
+  text-align: center;
+  max-width: 700px;
+}
+
+.project-title-horizontal {
+  font-family: 'Shrikhand', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 16px;
+  letter-spacing: 1.2px;
+}
+
+.project-description-horizontal {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin: 0 0 24px;
+}
+
+.project-tech-horizontal {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.tech-tag-horizontal {
+  padding: 8px 16px;
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+}
+
+.scroll-end-marker {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 400px;
+  height: 400px;
+  text-align: center;
+}
+
+.scroll-end-marker p {
+  font-family: 'Shrikhand', serif;
+  font-size: 32px;
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: 1.2px;
+}
+
+.scroll-end-marker span {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .section-header-fixed {
+    left: 24px;
+    top: 32px;
+  }
+  
+  .projects-horizontal-container {
+    padding: 0 24px 0 200px;
+    gap: 80px;
+  }
+  
+  .project-device-wrapper {
+    width: 600px;
+  }
+  
+  .laptop-mockup {
+    width: 500px;
+  }
+  
+  .laptop-screen {
+    height: 300px;
+  }
+  
+  .mobile-mockup {
+    width: 250px;
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .graffico-projects-horizontal {
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .projects-horizontal-container {
+    position: relative;
+    flex-direction: column;
+    padding: 200px 24px 80px;
+    height: auto;
+  }
+  
+  .project-device-wrapper {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .laptop-mockup {
+    width: 100%;
+  }
+  
+  .laptop-screen {
+    height: 250px;
+  }
+  
+  .mobile-mockup {
+    width: 200px;
+    height: 400px;
+  }
+}
